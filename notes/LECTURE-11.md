@@ -18,7 +18,7 @@
 - **Goal:** Plan collision-free trajectories through cluttered space.
 - In **discrete motion planning**, vehicle motion is represented by a set of discrete actions.
 - In **continuous motion planning**, the actions are based on the vehicle's actual dynamics. The environment is not fully discretized, so the dimensionality of the planning problem becomes a more significant challenge.
-- This lecture focuses on local planning for **non-holonomic robots**, particularly Ackermann-steered vehicles.
+- We will focuse on local planning for **non-holonomic robots**, particularly Ackermann-steered vehicles.
 
 ### Where the local planner fits
 
@@ -35,6 +35,13 @@ A planning and control stack separates decisions by scope:
 - **Controller**
   - Tracks the selected trajectory. Pure Pursuit was covered previously as a path-tracking method.
 
+- **Example**
+  1. Global planner: Your desired route goes straight along the raceline.
+  2. Behavioral planner: Decides to overtake on the left.
+  3. Local planner: Generates possible trajectories around the opponent and finds a collision-free one.
+  4. Pure Pursuit: Tracks that selected trajectory.
+  5. Repeat as new sensor data arrives.
+
 The local planner therefore needs to answer three practical questions:
 
 - How do we distinguish **free space** from **occupied space**?
@@ -43,7 +50,7 @@ The local planner therefore needs to answer three practical questions:
 
 ### Navigation-planning approaches
 
-The lecture places motion planning into two broad families:
+Motion planning as two broad families:
 
 - **Search-based planning**
   - Includes grid planning, A*, and A* lattice planning.
@@ -51,9 +58,6 @@ The lecture places motion planning into two broad families:
   - Includes Rapidly-exploring Random Trees (RRT).
 
 Graph-based methods such as Dijkstra's algorithm and A* are useful background, but the emphasis here is on continuous planning and sampling-based methods.
-
-![Motion-planning approach overview: search-based and sample-based branches]( /assets/module-c/lecture-11/motion-planning-approaches.png)
-<!-- slide 8 -->
 
 ## 2. Configuration space and the formal motion-planning problem
 
@@ -72,9 +76,6 @@ For a race car:
 - The full C-space depends on what is included in the state. It may include `(x, y, z, heading, linear velocity, angular velocity, motor RPM, …)`.
 - Additional constraints can restrict which configurations are attainable. Even in an obstacle-free workspace, not every workspace coordinate necessarily corresponds to an attainable vehicle state.
 
-![Workspace and configuration-space comparison]( /assets/module-c/lecture-11/workspace-vs-configuration-space.png)
-<!-- slide 12 -->
-
 ### The motion-planning problem
 
 Given:
@@ -87,9 +88,9 @@ Given:
 
 Find a continuous path `x`:
 
-\[
+$$
 x:[0,1]\rightarrow C
-\]
+$$
 
 such that:
 
@@ -97,9 +98,9 @@ such that:
 - It reaches the goal configuration: `x(1) = q_goal`.
 - It avoids obstacles for the entire path:
 
-\[
+$$
 x(s)\notin C_{\mathrm{obs}}\quad \forall s\in[0,1]
-\]
+$$
 
 - Optionally, it minimizes the specified path cost.
 
@@ -126,13 +127,15 @@ The central task in a motion-planning algorithm is to convert the formal problem
   - Uses a discrete representation of the world, often a graph.
   - Nodes can represent points of interest and edges can represent roads or available transitions.
   - Search algorithms such as BFS, DFS, Dijkstra's algorithm, and A* traverse the representation.
+
+
+![Discrete motion-planning representation](/assets/module-c/lecture-11/discrete-motion-planning.png)
 - **Continuous motion planning**
   - Plans collision-free trajectories through cluttered space.
   - Uses actual vehicle dynamics as actions rather than only abstract discrete moves.
   - Avoids fully discretizing the environment, but faces a more difficult dimensionality problem.
 
-![Discrete and continuous motion-planning representations]( /assets/module-c/lecture-11/discrete-vs-continuous-planning.png)
-<!-- slide 18 -->
+![Continouous motion-planning representation](/assets/module-c/lecture-11/cont-motion-planning.png)
 
 ## 3. Sampling-based planning: PRM, MOP, and RRT
 
@@ -153,8 +156,7 @@ PRM separates planning into a roadmap construction phase and a query phase.
 - Add start and goal nodes to the roadmap.
 - Run a graph-search algorithm such as A*, Dijkstra, or D* to find a route.
 
-![PRM roadmap construction in configuration space]( /assets/module-c/lecture-11/prm-roadmap-construction.png)
-<!-- slide 30 -->
+![PRM roadmap construction in configuration space](/assets/module-c/lecture-11/cont-motion-planning.png)
 
 ### Moving Object Planning (MOP)
 
@@ -176,7 +178,6 @@ MOP is similar to PRM, but it does not pre-compute the roadmap.
 - The sampling strategy therefore needs to reduce sampling in regions that are already dense.
 
 ![MOP roadmap growing from the initial state over time]( /assets/module-c/lecture-11/mop-roadmap.png)
-<!-- slide 36 -->
 
 ### Rapidly-Exploring Random Trees (RRT)
 
@@ -186,6 +187,8 @@ RRT is similar to MOP because it incrementally builds a tree, but it uses a diff
 - It integrates control inputs so that the vehicle's **kinodynamic constraints** are satisfied.
 - It stops when the tree gets sufficiently close to `s_goal`.
 - The approach can be extended into more advanced planning techniques.
+
+![RRT: How]( /assets/module-c/lecture-11/rrt-how.png)
 
 #### Basic RRT expansion
 
@@ -200,7 +203,6 @@ To extend an RRT:
 The sampled point `a` is a target for exploration; the vehicle does not necessarily reach it. The steering/control process determines the reachable new node `c`.
 
 ![RRT expansion: sample, nearest node, steering input, and new node]( /assets/module-c/lecture-11/rrt-expansion.png)
-<!-- slide 42 -->
 
 #### Executing the path
 
@@ -219,7 +221,7 @@ Once the RRT reaches the goal region:
 
 - With a small fraction of samples (for example, **0.05**, the *goal bias*), choose the goal itself as the state to explore toward.
 - This makes exploration progress toward the goal more quickly.
-- Tuning guidance from the lecture:
+- Tuning guidance:
   - More open space → use a larger goal bias.
   - More obstacles or maze-like paths → use a smaller goal bias.
 
