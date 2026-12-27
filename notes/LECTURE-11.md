@@ -341,27 +341,25 @@ This is a **receding-horizon** approach: repeatedly plan over a local horizon, t
 - **C1 continuity:** position and the tangent line are continuous.
 - **C2 continuity:** position, tangent line, and curvature are continuous.
 
-![Spline segments illustrating C0, C1, and C2 continuity]( /assets/module-c/lecture-11/spline-continuity.png)
-<!-- slide 71 -->
+![Spline segments illustrating C0, C1, and C2 continuity](/assets/module-c/lecture-11/spline-continuity.png)
 
 ### Curvature
 
 - Curvature describes how sharply a curve bends.
-- The lecture introduces curvature through the **osculating circle**: the circle that best approximates a differentiable curve at a point.
+- **Osculating circle**: the circle that best approximates a differentiable curve at a point.
 - If the osculating circle has radius `r`, curvature is:
 
-\[
+$$
 \kappa = \frac{1}{r}
-\]
+$$
 
 - Curvature is useful for deciding what speed the car should travel at each point on a spline. The tighter the curve, the more the path geometry constrains the achievable speed.
 
 ![Osculating circle and radius used to define curvature]( /assets/module-c/lecture-11/curvature-osculating-circle.png)
-<!-- slide 73 -->
 
 ### Types of splines
 
-The lecture lists several spline families:
+Several spline families:
 
 - Cubic splines
 - Bézier splines
