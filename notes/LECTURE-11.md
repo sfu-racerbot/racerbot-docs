@@ -273,6 +273,19 @@ function rrt(xinit, max_iter):
 - **Not optimal:** random sampling does not guarantee that the returned path has minimum cost.
 - RRT variants exist that take solution cost into account.
 
+### Differences between PRM, MOP, and RRT
+
+| Method | How it builds the graph |
+|---|---|
+| **PRM (Probabilistic Roadmap)** | Randomly samples many configurations, then connects nearby collision-free nodes to create a roadmap. The start and goal are added later, and a graph-search algorithm finds a path. |
+| **MOP (Motion Planning)** | Incrementally grows a directed tree from the initial state. It generates possible moves online rather than using a fixed set of pre-generated moves. |
+| **RRT (Rapidly-exploring Random Tree)** | Incrementally grows a tree by repeatedly sampling a random target, finding the nearest existing node, and steering toward the target using control inputs. If the resulting motion is collision-free, a new node is added. |
+
+**Key differences:**
+- **PRM:** Builds a roadmap first, then searches it for a path.
+- **MOP:** Grows a tree incrementally, generating moves as it expands.
+- **RRT:** Grows a tree incrementally using random target samples to guide exploration.
+
 ## 4. RRT design for a race car
 
 ### Challenges for race-car motion planning
