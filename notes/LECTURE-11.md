@@ -278,7 +278,7 @@ function rrt(xinit, max_iter):
 | Method | How it builds the graph |
 |---|---|
 | **PRM (Probabilistic Roadmap)** | Randomly samples many configurations, then connects nearby collision-free nodes to create a roadmap. The start and goal are added later, and a graph-search algorithm finds a path. |
-| **MOP (Motion Planning)** | Incrementally grows a directed tree from the initial state. It generates possible moves online rather than using a fixed set of pre-generated moves. |
+| **MOP (Moving Object Planning)** | Incrementally grows a directed tree from the initial state. It generates possible moves online rather than using a fixed set of pre-generated moves. |
 | **RRT (Rapidly-exploring Random Tree)** | Incrementally grows a tree by repeatedly sampling a random target, finding the nearest existing node, and steering toward the target using control inputs. If the resulting motion is collision-free, a new node is added. |
 
 **Key differences:**
