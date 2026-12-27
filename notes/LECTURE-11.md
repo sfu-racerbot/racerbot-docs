@@ -225,8 +225,7 @@ Once the RRT reaches the goal region:
   - More open space → use a larger goal bias.
   - More obstacles or maze-like paths → use a smaller goal bias.
 
-![Uniform RRT compared with goal-biased RRT]( /assets/module-c/lecture-11/goal-biased-rrt.png)
-<!-- slide 45 -->
+![Uniform RRT]( /assets/module-c/lecture-11/goal-biased-rrt.png)
 
 #### Bidirectional RRT
 
@@ -234,7 +233,6 @@ Once the RRT reaches the goal region:
 - The two-sided exploration can help connect the start and goal regions.
 
 ![Bidirectional RRT growing from start and goal]( /assets/module-c/lecture-11/bidirectional-rrt.png)
-<!-- slide 47 -->
 
 #### RRT pseudocode
 
@@ -268,9 +266,6 @@ function rrt(xinit, max_iter):
 - **Biased sampling** directs some samples toward selected regions or targets.
 - Goal bias is one example of biased sampling.
 - The sampling strategy affects how quickly the tree explores useful parts of the space; a strong bias is not always beneficial in cluttered or maze-like environments.
-
-![Uniform and biased RRT sampling strategies]( /assets/module-c/lecture-11/rrt-sampling-strategies.png)
-<!-- slide 60 -->
 
 #### Completeness and optimality of RRT
 
