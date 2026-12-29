@@ -124,11 +124,16 @@ Introduces Pure Pursuit path tracking, including lookahead-based goal selection,
 
 <hr style="border-top: 1px dotted #bbb; background: transparent;">
 
-2. Lab 5
+Implement a Pure Pursuit path-tracking algorithm that uses the car's pose and a sequence of waypoints to select a lookahead goal, calculate the required curvature and steering angle, and autonomously follow a reference path.
+
+2. [Lab 5](labs/lab-5/)
 
 <hr style="border-top: 1px dotted #bbb; background: transparent;">
 
-3. Lecture 11
+Introduces motion planning concepts, including configuration space and planning architectures. Covers PRM, MOP, and RRT algorithms, RRT-based race car planning, splines, curvature, clothoid optimization, and state lattices.
+
+3. [Lecture 11](https://docs.google.com/presentation/d/1Q6z5NeoF2kP3zAuVbUPGw7dr8uE4zxZchvR-DGBkW8s/edit?usp=sharing)
+    - [Lecture 11 Notes](notes/LECTURE-11.md)
 
 <hr style="border-top: 1px dotted #bbb; background: transparent;">
 
