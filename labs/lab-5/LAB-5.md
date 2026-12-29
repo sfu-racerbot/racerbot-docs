@@ -2,7 +2,6 @@
 
 ## I. Learning Goals
 
-- SLAM
 - Localization with Particle Filter
 - Pure Pursuit Algorithm
 
