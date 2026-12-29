@@ -460,14 +460,13 @@ A sampling-based clothoid planner can be constructed in four stages:
    - Trajectory generation can run more slowly than trajectory tracking.
    - For example, generation could run once for every ten tracking steps.
 
-![Sampled final states and their corresponding clothoid motion primitives]( /assets/module-c/lecture-11/clothoid-motion-primitives.png)
-<!-- slide 87 -->
+![Sampled final states and their corresponding clothoid motion primitives](/assets/module-c/lecture-11/clothoid-motion-primitives.png)
 
 ### Lookup table for clothoid solutions
 
 - Computation time increases as the number of motion primitives increases.
 - Online optimization is not efficient enough for a large number of primitives.
-- Because a clothoid can be recovered from **five parameters**, the lecture proposes precomputing solutions in a lookup table.
+- Because a clothoid can be recovered from **five parameters**, we can precompute solutions in a lookup table.
 - The lookup dimensions are the final state's position, heading, and curvature.
 - The stored values are the five parameters for the corresponding clothoid.
 - A lookup is easier to accelerate than solving an optimization problem online.
@@ -481,9 +480,6 @@ The example lookup-table ranges are:
 | `θ` | -π/2 rad | π/2 rad | 0.01 rad |
 | `κ` | -1.0 | 1.0 | 0.01 |
 
-![Clothoid lookup-table dimensions and planner example]( /assets/module-c/lecture-11/clothoid-lookup-table.png)
-<!-- slide 90 -->
-
 ### State lattice
 
 - A **state lattice** extends the uniform grid idea.
@@ -493,8 +489,7 @@ The example lookup-table ranges are:
 - After the nodes are created, the edges are replaced by clothoids.
 - **C2 continuity** is ensured at each node for a pair of consecutive edges.
 
-![State lattice with clothoid edges connecting neighbouring states]( /assets/module-c/lecture-11/state-lattice.png)
-<!-- slide 92 -->
+![State lattice with clothoid edges connecting neighbouring states](/assets/module-c/lecture-11/state-lattice.png)
 
 ### Conformal state lattice
 
@@ -502,14 +497,14 @@ The example lookup-table ranges are:
 - If the environment is structured into lanes, the graph can be expanded in only one direction.
 - This produces a denser lattice of valid nodes and improves planning around obstacles.
 
-### State-lattice planning trade-offs
+![Conformal state lattice](/assets/module-c/lecture-11/conformal-state-lattice.png)
 
-The lecture contrasts several planning approaches:
+### State-lattice planning trade-offs
 
 - **Lattice planning**
   - Robust and fast.
   - Has a quality trade-off between computation time and discretization.
-  - The listed limitation is that complex maneuvers are not possible, making the approach suitable for motorway-like settings.
+  - Complex maneuvers are not possible, making the approach suitable for motorway-like settings.
 - **Optimization**
   - Can produce smooth paths without discretization issues.
   - Is computationally expensive.
@@ -517,10 +512,9 @@ The lecture contrasts several planning approaches:
   - Some parts can be precomputed.
 - **Graph-search approaches**
   - Include one-layer and N-layer graph-search formulations.
-  - The lecture cites examples including Werling (2010), Hu (2018), McNaughton (2011), and Gu (2013).
+  - Examples include Werling (2010), Hu (2018), McNaughton (2011), and Gu (2013).
 
-![Comparison of lattice, optimization, and graph-search planning approaches]( /assets/module-c/lecture-11/planner-approach-comparison.png)
-<!-- slide 98 -->
+![Comparison of lattice, optimization, and graph-search planning approaches](/assets/module-c/lecture-11/planner-approach-comparison.png)
 
 ## 8. Advanced graph-based local planning
 
@@ -532,7 +526,7 @@ The graph-based planner follows the same general motion-planning pattern:
 2. Calculate costs for candidate states or transitions.
 3. Run graph search to find a minimum-cost route through the representation.
 
-The lecture's example is based on T. Stahl et al., “Multilayer Graph-Based Trajectory Planning for Race Vehicles in Dynamic Scenarios” (2019).
+Example is based on T. Stahl et al., “Multilayer Graph-Based Trajectory Planning for Race Vehicles in Dynamic Scenarios” (2019).
 
 ### Offline preparation
 
@@ -554,26 +548,22 @@ It then:
 - The Frenét frame is spanned by the **tangential vector** `t` and **normal vector** `n` at each point on the reference line.
 - The reference line is a continuous, differentiable curve; the frame provides coordinates relative to that line.
 
-![Frenét frame with tangential and normal directions along a reference line]( /assets/module-c/lecture-11/frenet-frame.png)
-<!-- slide 101 -->
+![Frenét frame with tangential and normal directions along a reference line](/assets/module-c/lecture-11/frenet-frame.png)
 
 #### Spline transitions and offline costs
 
 - Cubic polynomials describe a **C1-continuous** transition between each pair of poses.
 - The `x` and `y` coordinate courses are each represented by a cubic polynomial `p(μ)`.
 - The coefficients are chosen to satisfy start- and end-pose constraints.
-- The lecture also shows additional constraints involving adjacent splines; the exact displayed equations are not fully recoverable from the slide text [?].
+- Additional constraints involve adjacent splines.
 
-The offline cost description includes:
+The offline cost description includes (image above):
 
 - `κᵢⱼ`: average curvature.
 - `Δκᵢⱼ`: range of curvature.
 - `d_lat, j`: lateral offset of the spline segment's endpoint `j` from the race line.
 - `w`: weights.
 - `sᵢⱼ`: path-segment length, used to scale the cost so candidate segments can be compared directly.
-
-![Offline spline generation and cost calculation for graph edges]( /assets/module-c/lecture-11/offline-spline-costs.png)
-<!-- slide 104 -->
 
 ### Online planning
 
@@ -603,14 +593,13 @@ The online stage repeatedly:
 - Removing a node automatically removes all connected edges.
 - Checking collision at a single node is substantially less computationally expensive than checking collision along an edge.
 
-![Online graph filtering and local action-template construction]( /assets/module-c/lecture-11/online-local-graph.png)
-<!-- slide 108 -->
+![Online graph filtering and local action-template construction](/assets/module-c/lecture-11/online-local-graph.png)
 
 #### Opponent prediction
 
 - Opponent prediction affects the quality of the local node template.
 - Better predictions lead to better path planning.
-- The lecture describes a data-based approach using:
+- Data-based approach using:
   - LSTM + CNN.
   - Online learning and adaptation.
 
@@ -623,12 +612,11 @@ The online stage repeatedly:
 - Virtual edges are used only for graph search; they are not part of the resulting drivable path.
 - Their costs are weighted according to each candidate node's offset from the race line, expressing a preference for returning toward the reference line.
 
-![Start node, destination layer, and virtual goal-node connections]( /assets/module-c/lecture-11/virtual-goal-node.png)
-<!-- slide 112 -->
+![Start node, destination layer, and virtual goal-node connections](/assets/module-c/lecture-11/virtual-goal-node.png)
 
 #### Continuous spline quality
 
-- The lecture notes that offline-computed splines do not necessarily provide **C2 continuity**.
+- Offline-computed splines do not necessarily provide **C2 continuity**.
 - C2 continuity requires the first and second derivatives to be continuous.
 - Additional constraints on adjacent cubic splines and heading constraints at the start and end of a spline chain are used to improve continuity.
 
@@ -652,15 +640,15 @@ The online velocity-profile stage can use:
 - A spline is a piecewise-polynomial path. C0, C1, and C2 continuity respectively preserve position; position and tangent; and position, tangent, and curvature.
 - Curvature is the inverse radius of the osculating circle:
 
-\[
+$$
 \boxed{\kappa = \frac{1}{r}}
-\]
+$$
 
 - A clothoid has curvature that varies linearly with arc length:
 
-\[
+$$
 \boxed{\kappa(s)=\kappa_0+a s}
-\]
+$$
 
 - A **trajectory** combines path geometry with a velocity profile; curvature constrains the speed that can be used along the path.
 - Clothoid motion primitives, lookup tables, state lattices, and multilayer graph search provide structured ways to generate and select feasible local trajectories.
