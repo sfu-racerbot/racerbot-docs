@@ -375,28 +375,26 @@ Several spline families:
 - It is posture-continuous, with state `(x, y, θ, κ)`.
 - Its defining property is that curvature changes linearly with curve length:
 
-\[
+$$
 \kappa(s) = \kappa_0 + a s
-\]
+$$
 
 - `κ` is curvature, `s` is arc length, `κ₀` is the initial curvature, and `a` is the rate of curvature change with arc length.
 - A generalized clothoid can use a polynomial curvature profile rather than only a linear one. Planning then becomes a problem of solving for the polynomial parameters.
 
-![Clothoid with curvature changing along arc length]( /assets/module-c/lecture-11/clothoid-curvature.png)
-<!-- slide 76 -->
+![Clothoid with curvature changing along arc length](/assets/module-c/lecture-11/clothoid-curvature.png)
 
 ### Connection to vehicle dynamics
 
 - With the kinematic bicycle (single-track) model, a linear curvature characteristic corresponds to steering the front wheel of the Ackermann vehicle with **constant steering velocity**.
-- The lecture treats this as a reasonable assumption for the vehicle.
 - Curvature is added to the state vector:
 
-\[
+$$
 \mathbf{x} = [x,\ y,\ \theta,\ \kappa]
-\]
+$$
 
-- The lecture notes that curvature can be approximated by `δ/L` because the steering angle `δ` is usually small, where `L` is the wheelbase.
-- Steering velocity is `\dot{\delta}`.
+- Curvature can be approximated by `δ/L` because the steering angle `δ` is usually small, where `L` is the wheelbase.
+- Steering velocity is $\dot{\delta}$.
 
 ### Choosing a polynomial for curvature
 
@@ -408,7 +406,7 @@ Several spline families:
   - The required end state.
 - A **cubic or higher-degree polynomial**, usually a **quintic polynomial**, is therefore used to represent curvature.
 
-The polynomial parameter vector is selected so the resulting curve satisfies the boundary conditions. The exact coefficient equations are not legible in the extracted slide text [?].
+The polynomial parameter vector is selected so the resulting curve satisfies the boundary conditions.
 
 ### Reparameterizing the dynamics by arc length
 
@@ -416,19 +414,18 @@ The polynomial parameter vector is selected so the resulting curve satisfies the
 - The other equations are homogeneous to first degree in linear velocity `v`.
 - Dividing by `v` and changing the independent variable from time `t` to arc length `s` gives states expressed as functions of `s` and the polynomial parameter vector.
 - The resulting integrals are less convenient analytically.
-- The lecture proposes **Forward Euler discretization** using increments `ds`.
+- **Forward Euler discretization**: using increments `ds`.
 - After this change of variables, the polynomial parameter vector is the remaining unknown.
 
 ### Optimizing the clothoid parameters
 
 - Formulate an optimization problem whose variables are the polynomial parameters.
 - The objective and constraints encode the desired trajectory and endpoint conditions.
-- The lecture notes that Newton's method can be used if the Jacobian is derived; `scipy.optimize.minimize` is another option.
+- Newton's method can be used if the Jacobian is derived; `scipy.optimize.minimize` is another option.
 - Optimization can be numerically sensitive because the parameter-vector components may have very different magnitudes. Reparameterizing the vector can improve stability.
 - An example optimizes a spiral to reach goal pose `[10, 10, 0, 0]`, using `scipy.optimize.minimize`.
 
-![Clothoid optimization progressing toward the goal pose]( /assets/module-c/lecture-11/clothoid-optimization.png)
-<!-- slide 82 -->
+![Clothoid optimization progressing toward the goal pose](/assets/module-c/lecture-11/clothoid-optimization.png)
 
 ### A path versus a trajectory
 
@@ -437,8 +434,7 @@ The polynomial parameter vector is selected so the resulting curve satisfies the
 - A **trajectory** is a path defined by a spline together with a velocity profile.
 - The car's top speed at a point is constrained by the spline's curvature at that point.
 
-![Spline path paired with a velocity profile]( /assets/module-c/lecture-11/spline-velocity-profile.png)
-<!-- slide 84 -->
+![Spline path paired with a velocity profile](/assets/module-c/lecture-11/spline-velocity-profile.png)
 
 ### Practical notes on using clothoids
 
